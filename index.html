@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Awyar's Graduation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+@font-face {
+  font-family: 'KurdFont';
+  src: url('./fonts/krdfnt.ttf') format('truetype');
+  font-weight: normal; font-style: normal; font-display: swap;
+}
+
+:root {
+  --main:       #093C5D;
+  --main-dark:  #061f32;
+  --main-mid:   #0d4d77;
+  --main-light: #1a6a9e;
+  --gold:       #EBCF6F;
+  --gold-light: #f5e4a0;
+  --gold-dim:   rgba(235,207,111,0.13);
+  --white:      #ffffff;
+  --glass:      rgba(255,255,255,0.06);
+  --glass-b:    rgba(255,255,255,0.11);
+  --glass-h:    rgba(255,255,255,0.10);
+}
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { font-family: 'KurdFont','Inter',sans-serif; background: var(--main-dark); color: var(--white); overflow-x: hidden; }
+
+/* ─── AMBIENT ─── */
+.orb { position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; animation:drift linear infinite; }
+@keyframes drift {
+  0%   { transform:translate(0,0) scale(1); }
+  33%  { transform:translate(28px,-38px) scale(1.06); }
+  66%  { transform:translate(-18px,22px) scale(0.94); }
+  100% { transform:translate(0,0) scale(1); }
+}
+.stars { position:fixed; inset:0; z-index:0; pointer-events:none; }
+.star  { position:absolute; background:#fff; border-radius:50%; animation:twinkle ease-in-out infinite; }
+@keyframes twinkle { 0%,100%{opacity:.07;transform:scale(1)} 50%{opacity:.7;transform:scale(1.5)} }
+.float-dot { position:fixed; border-radius:50%; pointer-events:none; z-index:0; animation:floatUp linear infinite; opacity:0; }
+@keyframes floatUp {
+  0%  { transform:translateY(100vh) rotate(0deg); opacity:0; }
+  8%  { opacity:.5; }
+  92% { opacity:.2; }
+  100%{ transform:translateY(-10vh) rotate(720deg); opacity:0; }
+}
+
+/* ─── PROGRESS BAR ─── */
+#progress-bar { position:fixed; top:0; left:0; height:2px; background:linear-gradient(90deg,var(--main-light),var(--gold)); z-index:1000; transition:width .12s linear; border-radius:0 2px 2px 0; }
+
+/* ─── COVER ─── */
+#cover {
+  position:relative; width:100%; height:100vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  overflow:hidden; z-index:1;
+}
+.cover-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 90% 70% at 15% 25%, rgba(26,106,158,.52) 0%, transparent 55%),
+    radial-gradient(ellipse 65% 85% at 85% 75%, rgba(235,207,111,.1) 0%, transparent 48%),
+    radial-gradient(ellipse 55% 55% at 50% 50%, rgba(13,77,119,.38) 0%, transparent 68%),
+    linear-gradient(160deg, #061f32 0%, #082f4a 45%, #093C5D 100%);
+  z-index:0;
+}
+.cover-overlay { position:absolute; inset:0; background:linear-gradient(178deg,rgba(6,31,50,.2) 0%,rgba(6,31,50,.7) 100%); z-index:1; }
+
+/* brackets */
+.bracket { position:absolute; width:90px; height:90px; border:1px solid rgba(235,207,111,.18); z-index:2; pointer-events:none; }
+.bracket.tl { top:28px; left:28px; border-right:none; border-bottom:none; border-radius:4px 0 0 0; }
+.bracket.tr { top:28px; right:28px; border-left:none; border-bottom:none; border-radius:0 4px 0 0; }
+.bracket.bl { bottom:28px; left:28px; border-right:none; border-top:none; border-radius:0 0 0 4px; }
+.bracket.br { bottom:28px; right:28px; border-left:none; border-top:none; border-radius:0 0 4px 0; }
+@media(max-width:500px){ .bracket{display:none;} }
+
+/* pulse rings */
+.pring { position:absolute; border-radius:50%; border:1px solid rgba(235,207,111,.14); animation:ring-expand 5s ease-out infinite; pointer-events:none; z-index:1; top:50%; left:50%; transform:translate(-50%,-50%); }
+@keyframes ring-expand { 0%{width:160px;height:160px;opacity:.7} 100%{width:750px;height:750px;opacity:0} }
+
+/* cover content */
+.cover-content { position:relative; z-index:2; text-align:center; padding:2rem; animation:fadeUp 1.1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(32px)} to{opacity:1;transform:translateY(0)} }
+
+.cover-tag {
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-size:.7rem; font-weight:500; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--gold); background:var(--gold-dim); border:1px solid rgba(235,207,111,.27);
+  border-radius:999px; padding:.4rem 1.1rem .4rem .85rem; margin-bottom:1.5rem;
+}
+.cover-tag i { font-size:.9rem; }
+
+.cover-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,10vw,7.5rem);
+  font-weight:900; line-height:1.04; letter-spacing:-.025em;
+  background:linear-gradient(135deg,#fff 25%,var(--gold-light) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  margin-bottom:.8rem;
+}
+
+.cover-name-kurd {
+  font-family:'KurdFont','Inter',sans-serif;
+  font-size:clamp(1rem,2.5vw,1.4rem);
+  color:rgba(255,255,255,.5);
+  letter-spacing:.04em;
+  margin-bottom:.5rem;
+}
+
+.cover-subtitle {
+  font-size:clamp(.85rem,1.8vw,1rem);
+  font-weight:300; color:rgba(255,255,255,.5); letter-spacing:.06em;
+}
+
+/* scroll hint */
+.scroll-hint {
+  position:absolute; bottom:2.2rem; left:50%; transform:translateX(-50%);
+  z-index:3; display:flex; flex-direction:column; align-items:center; gap:.4rem;
+  cursor:pointer; transition:opacity .4s;
+}
+.scroll-hint span { font-size:.58rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); font-weight:500; }
+.scroll-arrow { width:32px; height:32px; border:1.5px solid rgba(235,207,111,.4); border-radius:50%; display:flex; align-items:center; justify-content:center; animation:bounce 2.2s ease-in-out infinite; }
+.scroll-arrow i { font-size:15px; color:var(--gold); }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(7px)} }
+
+/* ─── MAIN ─── */
+#main { position:relative; z-index:1; padding:0 1.5rem 5rem; }
+.section-inner { max-width:1100px; margin:0 auto; }
+
+/* ─── HERO ─── */
+.hero-section { padding:5rem 0 2.5rem; text-align:center; }
+
+/* reveal animations */
+[data-reveal] { opacity:0; transform:translateY(24px); transition:opacity .75s ease, transform .75s ease; }
+[data-reveal].visible { opacity:1; transform:translateY(0); }
+[data-reveal][style*="delay"] { }
+
+.section-eyebrow {
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-size:.67rem; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:.85rem;
+  transition-delay:.05s;
+}
+.section-eyebrow i { font-size:.85rem; }
+
+.main-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,7vw,5.5rem);
+  font-weight:900; line-height:1.07; letter-spacing:-.02em;
+  background:linear-gradient(135deg,#fff 20%,var(--gold-light) 82%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  margin-bottom:1rem; transition-delay:.12s;
+}
+
+.main-sub {
+  font-family:'KurdFont','Inter',sans-serif;
+  font-size:clamp(.92rem,1.8vw,1.05rem);
+  color:rgba(255,255,255,.48); max-width:520px;
+  margin:0 auto 1.5rem; line-height:1.85;
+  transition-delay:.22s;
+}
+
+/* ─── CHIPS ─── */
+.hero-chips {
+  display:flex; align-items:center; justify-content:center;
+  gap:.65rem; flex-wrap:wrap; margin-bottom:3.5rem;
+  transition-delay:.32s;
+}
+.hero-chip {
+  display:inline-flex; align-items:center; gap:.45rem;
+  font-size:.73rem; font-weight:500; letter-spacing:.04em;
+  color:rgba(255,255,255,.6);
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:999px; padding:.42rem .95rem .42rem .75rem;
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  transition:background .25s, border-color .25s, color .25s;
+}
+.hero-chip:hover { background:rgba(235,207,111,.1); border-color:rgba(235,207,111,.28); color:var(--gold); }
+.hero-chip i { font-size:.88rem; color:var(--gold); opacity:.75; }
+
+/* ─── COUNTDOWN ─── */
+.countdown-wrap {
+  margin-bottom:4rem;
+  transition-delay:.4s;
+}
+.countdown-title {
+  font-size:.65rem; letter-spacing:.25em; text-transform:uppercase;
+  color:rgba(255,255,255,.3); margin-bottom:1rem;
+}
+.countdown-row {
+  display:flex; align-items:center; justify-content:center;
+  gap:.4rem; flex-wrap:nowrap; width:100%;
+  padding:0 .5rem;
+}
+.countdown-box {
+  background:var(--glass);
+  border:1px solid var(--glass-b);
+  border-radius:16px;
+  padding:clamp(.6rem,.8rem + .5vw,1rem) clamp(.5rem,.8rem + 1vw,1.2rem) clamp(.5rem,.7rem,0.85rem);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  flex:1; min-width:0; max-width:100px; text-align:center;
+  transition:border-color .3s;
+}
+.countdown-box:hover { border-color:rgba(235,207,111,.28); }
+.countdown-num {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.3rem,6vw,2.4rem); font-weight:900; line-height:1;
+  background:linear-gradient(135deg,#fff,var(--gold-light));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  display:block; margin-bottom:.3rem;
+}
+.countdown-label {
+  font-size:clamp(.45rem,.55rem + .2vw,.58rem); letter-spacing:.15em; text-transform:uppercase;
+  color:rgba(255,255,255,.3); font-weight:500;
+}
+.countdown-sep {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.2rem,4vw,1.8rem); color:var(--gold); opacity:.3; line-height:1;
+  align-self:flex-start; padding-top:clamp(.4rem,.5rem,.6rem);
+  flex-shrink:0;
+}
+@media(max-width:360px) {
+  .countdown-sep { display:none; }
+  .countdown-row { gap:.3rem; }
+}
+
+/* ─── GLASS CARD ─── */
+.glass-card {
+  background:var(--glass);
+  border:1px solid var(--glass-b);
+  border-radius:22px; padding:2rem;
+  backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+  transition:transform .32s ease, background .3s ease, border-color .3s ease;
+}
+.glass-card:hover { background:var(--glass-h); border-color:rgba(235,207,111,.25); transform:translateY(-4px); }
+
+/* ─── CARDS ROW ─── */
+.cards-row {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:1.5rem; margin-bottom:4rem;
+  align-items:start;
+}
+@media(max-width:660px){ .cards-row{grid-template-columns:1fr;} }
+.cards-row > [data-reveal]:nth-child(2) { transition-delay:.14s; }
+
+/* ─── SECTION LABEL ─── */
+.section-label {
+  display:inline-flex; align-items:center; gap:.55rem;
+  font-size:.67rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold); background:rgba(235,207,111,.08);
+  border:1px solid rgba(235,207,111,.22);
+  border-radius:999px; padding:.32rem .95rem .32rem .7rem;
+  margin-bottom:1.25rem;
+}
+.section-label i { font-size:.85rem; opacity:.8; }
+
+/* quote mark */
+.quote-mark {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:4.5rem; line-height:.5;
+  color:var(--gold); opacity:.16; display:block; margin-bottom:.65rem;
+}
+
+/* card body */
+.card-body {
+  font-family:'KurdFont','Inter',sans-serif;
+  font-size:1.1rem; color:rgba(255,255,255,.65); line-height:1.9;
+}
+.card-body p+p { margin-top:.75rem; }
+.card-body.rtl { direction:rtl; text-align:right; }
+
+/* ─── EVENT CARD ─── */
+.event-rows { display:flex; flex-direction:column; gap:.8rem; }
+.event-row  { display:flex; align-items:center; gap:.9rem; }
+.event-icon {
+  width:42px; height:42px; border-radius:11px;
+  background:rgba(235,207,111,.09); border:1px solid rgba(235,207,111,.2);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.event-icon i { font-size:1.1rem; color:var(--gold); }
+.event-text-label { font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.28); margin-bottom:.12rem; }
+.event-text-val   { font-size:.93rem; font-weight:500; color:var(--white); font-family:'KurdFont','Inter',sans-serif; }
+.event-text-sub   { font-size:.75rem; color:rgba(255,255,255,.36); font-family:'KurdFont','Inter',sans-serif; }
+.event-divider    { height:1px; background:rgba(255,255,255,.055); }
+
+/* ─── SECTION DIVIDER ─── */
+.section-divider {
+  display:flex; align-items:center; gap:1.2rem;
+  margin:0 0 3.5rem;
+}
+.section-divider-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(235,207,111,.25),transparent); }
+.section-divider-icon {
+  width:34px; height:34px; border-radius:50%;
+  border:1px solid rgba(235,207,111,.25); background:rgba(235,207,111,.07);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.section-divider-icon i { font-size:.85rem; color:var(--gold); opacity:.7; }
+
+/* ─── SPLIT SECTION ─── */
+.split-section {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:1.75rem; margin-bottom:2rem; align-items:stretch;
+}
+@media(max-width:760px){ .split-section{grid-template-columns:1fr;} }
+
+/* image */
+.split-img-wrap {
+  position:relative; border-radius:22px; overflow:hidden;
+  min-height:460px;
+  background:var(--glass); border:1px solid var(--glass-b);
+  transition-delay:.05s;
+}
+.split-img-wrap img {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; border-radius:22px;
+  transition:transform .6s ease;
+}
+.split-img-wrap:hover img { transform:scale(1.03); }
+
+/* gradient overlay on photo */
+.split-img-wrap::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(0deg, rgba(6,31,50,.75) 0%, rgba(6,31,50,.1) 55%, transparent 100%);
+  border-radius:22px; pointer-events:none; z-index:1;
+}
+
+.split-img-label {
+  position:absolute; bottom:1.2rem; left:1.2rem; z-index:2;
+  background:rgba(6,31,50,.72);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px; padding:.6rem 1rem;
+  display:flex; align-items:center; gap:.6rem;
+}
+.split-img-label i { font-size:1rem; color:var(--gold); }
+.split-img-label span { font-size:.78rem; color:rgba(255,255,255,.75); font-family:'KurdFont','Inter',sans-serif; }
+
+/* text side */
+.split-features {
+  display:flex; flex-direction:column;
+  transition-delay:.14s;
+}
+.split-features .glass-card { height:100%; }
+
+/* ─── WIDE CARD ─── */
+.wide-card {
+  background:var(--glass); border:1px solid var(--glass-b);
+  border-radius:22px; padding:2.5rem 2.5rem 2.5rem 2rem;
+  backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+  margin-bottom:4rem;
+  display:grid; grid-template-columns:auto 1fr;
+  gap:2rem; align-items:start;
+}
+.wide-card:hover { border-color:rgba(235,207,111,.25); }
+.wide-card-aside { display:flex; flex-direction:column; align-items:center; gap:.6rem; padding-top:.2rem; flex-shrink:0; }
+.wide-card-aside i { font-size:1.35rem; color:var(--gold); opacity:.5; }
+.wide-card-aside-line { width:1px; height:90px; background:linear-gradient(180deg,var(--gold),transparent); opacity:.28; }
+@media(max-width:700px){
+  .wide-card { grid-template-columns:1fr; gap:1rem; padding:1.5rem; }
+  .wide-card-aside { flex-direction:row; align-items:center; padding-top:0; }
+  .wide-card-aside-line { width:48px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); }
+}
+.wide-card-label {
+  display:inline-flex; align-items:center; gap:.55rem;
+  font-size:.67rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold); background:rgba(235,207,111,.08);
+  border:1px solid rgba(235,207,111,.22);
+  border-radius:999px; padding:.32rem .95rem .32rem .7rem;
+  margin-bottom:1.25rem;
+}
+.wide-card-label i { font-size:.8rem; }
+.wide-card-body {
+  font-family:'KurdFont','Inter',sans-serif;
+  font-size:1.1rem; color:rgba(255,255,255,.62);
+  line-height:1.92; direction:rtl; text-align:right;
+}
+.wide-card-body p+p { margin-top:.75rem; }
+
+/* ─── FOOTER ─── */
+.footer-section {
+  border-top:1px solid rgba(255,255,255,.07);
+  padding-top:3.5rem; text-align:center;
+}
+.footer-logo {
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem; font-weight:900;
+  background:linear-gradient(135deg,#fff,var(--gold-light));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  margin-bottom:.5rem;
+}
+.footer-sub {
+  font-size:.75rem; color:rgba(255,255,255,.25);
+  letter-spacing:.12em; text-transform:uppercase;
+  margin-bottom:2rem;
+}
+.footer-strip {
+  display:flex; align-items:center; justify-content:center;
+  gap:.85rem; flex-wrap:wrap;
+}
+.footer-dot { width:3px; height:3px; border-radius:50%; background:var(--gold); opacity:.3; }
+.footer-text {
+  font-size:.75rem; color:rgba(255,255,255,.25); letter-spacing:.08em;
+  display:inline-flex; align-items:center; gap:.3rem;
+  font-family:'KurdFont','Inter',sans-serif;
+}
+.footer-text i { font-size:.82rem; color:var(--gold); opacity:.4; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:480px){
+  .glass-card { padding:1.5rem; }
+  .wide-card  { padding:1.5rem; }
+  .hero-section { padding:4rem 0 2rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar" style="width:0%"></div>
+
+<div class="orb" style="width:440px;height:440px;background:#1a6a9e;top:4%;left:-120px;animation-duration:20s;opacity:0.16;"></div>
+<div class="orb" style="width:340px;height:340px;background:#EBCF6F;top:52%;right:-90px;animation-duration:25s;animation-delay:-9s;opacity:0.06;"></div>
+<div class="orb" style="width:280px;height:280px;background:#093C5D;bottom:20%;left:28%;animation-duration:17s;animation-delay:-6s;opacity:0.2;"></div>
+
+<div class="stars" id="stars"></div>
+
+<!-- ═══════════ COVER ═══════════ -->
+<section id="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-overlay"></div>
+
+  <div class="bracket tl"></div>
+  <div class="bracket tr"></div>
+  <div class="bracket bl"></div>
+  <div class="bracket br"></div>
+
+  <div class="pring" style="animation-delay:0s;"></div>
+  <div class="pring" style="animation-delay:1.7s;"></div>
+  <div class="pring" style="animation-delay:3.4s;"></div>
+
+  <div class="cover-content">
+    <div class="cover-tag">
+      <i class="ti ti-star-filled"></i>
+      Class of 2026
+    </div>
+    <h1 class="cover-title">Awyar's<br>Graduation</h1>
+    <p class="cover-name-kurd"></p>
+    <p class="cover-subtitle">A celebration of achievement &amp; new beginnings</p>
+  </div>
+
+  <div class="scroll-hint" id="scrollHint" onclick="document.getElementById('main').scrollIntoView({behavior:'smooth'})">
+    <span>scroll</span>
+    <div class="scroll-arrow"><i class="ti ti-chevron-down"></i></div>
+  </div>
+</section>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main id="main">
+  <div class="section-inner">
+
+    <!-- HERO -->
+    <div class="hero-section">
+      <p class="section-eyebrow" data-reveal>
+        <i class="ti ti-confetti"></i> Congratulations <i class="ti ti-confetti"></i>
+      </p>
+      <h2 class="main-title" data-reveal>Awyar's Graduation</h2>
+      <p class="main-sub" data-reveal>
+        Every late night, every solved problem, every line of code — it all led here. Today is yours to celebrate.
+      </p>
+      <br>
+
+      <!-- chips -->
+     
+
+      <!-- COUNTDOWN -->
+      <div class="countdown-wrap" data-reveal>
+        <p class="countdown-title">Counting down to the big day</p>
+        <div class="countdown-row">
+          <div class="countdown-box"><span class="countdown-num" id="cd-days">--</span><span class="countdown-label">Days</span></div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-box"><span class="countdown-num" id="cd-hours">--</span><span class="countdown-label">Hours</span></div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-box"><span class="countdown-num" id="cd-mins">--</span><span class="countdown-label">Mins</span></div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-box"><span class="countdown-num" id="cd-secs">--</span><span class="countdown-label">Secs</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards-row">
+
+      <div class="glass-card" data-reveal>
+        <div class="section-label"><i class="ti ti-message-2-heart"></i> A message for you</div>
+        <span class="quote-mark">"</span>
+        <div class="card-body rtl">
+          <p>بسم الله الرحمن الرحيم</p>
+          <p>پاشــــ سڵاو و ڕێز</p>
+          <p>   زۆر بە گەرمی بانگهێشتتان دەکەم بۆ ئامادەبوون لە ئاهەنگی دەرچوونم، کە یەکێکە لە جوانترین و پڕماناترین وێستگەکانی ژیانم. ئەم ڕۆژە، بەرهەمی ساڵانێک شەونخوونی و تێکۆشانە بۆ بەدیهێنانی خەونەکانم. ئامادەبوونی ئێوەی ئازیز کە هەمیشە هاندەر و پاڵپشتم بوون، مانایەکی قووڵتر و درەوشاوەتر بەم سەرکەوتنە دەبەخشێت. ئامادەبوونتان ئەم ڕۆژە تایبەتتر دەکات.  </p>
+
+        </div>
+      </div>
+
+      <div class="glass-card" data-reveal>
+        <div class="section-label"><i class="ti ti-calendar-event"></i> Event Details</div>
+        <div class="event-rows">
+
+          <div class="event-row">
+            <div class="event-icon"><i class="ti ti-calendar"></i></div>
+            <div>
+              <div class="event-text-label">Date</div>
+              <div class="event-text-val">May 12, 2026</div>
+            </div>
+          </div>
+          <div class="event-divider"></div>
+
+          <div class="event-row">
+            <div class="event-icon"><i class="ti ti-clock"></i></div>
+            <div>
+              <div class="event-text-label">Time</div>
+              <div class="event-text-val">4:00 PM — 5:30 PM</div>
+            </div>
+          </div>
+          <div class="event-divider"></div>
+
+          <div class="event-row">
+            <div class="event-icon"><i class="ti ti-map-pin"></i></div>
+            <div>
+              <div class="event-text-label">Place</div>
+              <div class="event-text-val">پارکی ئازادی - ناوەندی شار</div>
+              <div class="event-text-sub">Sulaymaniyah</div>
+            </div>
+          </div>
+          <div class="event-divider"></div>
+
+          <div class="event-row">
+            <div class="event-icon"><i class="ti ti-award"></i></div>
+            <div>
+              <div class="event-text-label">Degree</div>
+              <div class="event-text-val">B.Sc. Information Technology</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="section-divider" data-reveal>
+      <div class="section-divider-line"></div>
+      <div class="section-divider-icon"><i class="ti ti-sparkles"></i></div>
+      <div class="section-divider-line"></div>
+    </div>
+
+    <!-- SPLIT -->
+    <div class="split-section">
+
+      <div class="split-img-wrap" data-reveal>
+        <img src="images/ph1.png" alt="Awyar">
+        <div class="split-img-label">
+          <i class="ti ti-award"></i>
+          <span>2026 Graduation</span>
+        </div>
+      </div>
+
+      <div class="split-features" data-reveal>
+        <div class="glass-card" style="height:100%;">
+          <div class="section-label"><i class="ti ti-rosette"></i> Acknowledgments</div>
+          <span class="quote-mark">"</span>
+          <div class="card-body rtl">
+            <p>پێش هەموو شتێکدا، سوپاس و ستایش بۆ خوای گەورە،</p>
+            <p>  کە چرای هێز و ئارامیی بۆ داگیرساندم تا ئەم کاروانە ببڕم و بگەمە ئەم ساتە پڕ لە شانازییە. دواتر، بەوپەڕی خۆشەویستی و پێزانینەوە، سوپاسی خێزانەکەم، مامۆستاکانم، هاوڕێکانم و تەواوی ئەو کەسانە دەکەم کە لەم گەشتەدا پاڵپشتم بوون. </p>
+          <p></p>
+          <p></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- WIDE CARD -->
+    <div class="wide-card glass-card" data-reveal style="margin-top:1.75rem;">
+      <div class="wide-card-aside">
+        <i class="ti ti-quote"></i>
+        <div class="wide-card-aside-line"></div>
+      </div>
+      <div>
+        <div class="wide-card-label"><i class="ti ti-heart"></i> Words from the heart</div>
+        <div class="wide-card-body">
+          <p>ئەمڕۆ کە ئاوڕ لەم چوار ساڵەی ڕابردوو دەدەمەوە، سوپاسگوزاری خوای گەورەم کە توانای پێبەخشیم کۆڵ نەدەم و لە بەردەم سەختییەکاندا بەردەوام بم. بۆ من، دەرچوون کۆتایی کاروانەکە نییە، بەڵکو دەستپێکی بەرپرسیارێتییەکی گەورەترە. لە دڵەوە ئومێدەوارم ئەو زانست و ئەزموونەی بەدەستم هێناوە، تەنیا مەرەکەبی سەر پەڕەی بڕوانامەکەم نەبێت؛ بەڵکو بیکەمە ئامرازێکی ڕاستەقینە بۆ چارەسەرکردنی کێشەکان و خزمەتکردنێکی شایستە بە کۆمەڵگا و دەوروبەرەکەم.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-section" data-reveal>
+      <div class="footer-logo">Awyar Pshtiwan Hama Karim</div>
+      <div class="footer-sub">Information Technology IT · Class of 2026</div>
+      <div class="footer-strip">
+        <div class="footer-dot"></div>
+        <span class="footer-text"><i class="ti ti-map-pin"></i> Sulaymaniyah</span>
+        <div class="footer-dot"></div>
+        <span class="footer-text"><i class="ti ti-heart"></i> With love &amp; pride</span>
+        <div class="footer-dot"></div>
+        <span class="footer-text"><i class="ti ti-sparkles"></i> May 12, 2026</span>
+        <div class="footer-dot"></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+/* stars */
+const sc = document.getElementById('stars');
+for (let i = 0; i < 110; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const sz = Math.random() * 2 + 0.4;
+  s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-duration:${2+Math.random()*4}s;animation-delay:${Math.random()*6}s;`;
+  sc.appendChild(s);
+}
+
+/* floating dots */
+const dotC = ['#EBCF6F','#1a6a9e','rgba(255,255,255,0.35)','#0d4d77'];
+for (let i = 0; i < 22; i++) {
+  const d = document.createElement('div');
+  d.className = 'float-dot';
+  const sz = 3 + Math.random() * 5;
+  d.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:${dotC[Math.floor(Math.random()*dotC.length)]};animation-duration:${14+Math.random()*18}s;animation-delay:${Math.random()*16}s;`;
+  document.body.appendChild(d);
+}
+
+/* scroll reveal — staggered per section */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('[data-reveal]').forEach((el, i) => {
+  // stagger siblings in same parent
+  const siblings = [...el.parentElement.querySelectorAll('[data-reveal]')];
+  const idx = siblings.indexOf(el);
+  if (idx > 0) el.style.transitionDelay = `${idx * 0.12}s`;
+  obs.observe(el);
+});
+
+/* progress bar */
+window.addEventListener('scroll', () => {
+  const total = document.body.scrollHeight - window.innerHeight;
+  document.getElementById('progress-bar').style.width = (total > 0 ? window.scrollY / total * 100 : 0).toFixed(1) + '%';
+}, { passive: true });
+
+/* parallax cover */
+window.addEventListener('scroll', () => {
+  if (window.scrollY < window.innerHeight)
+    document.getElementById('cover').style.transform = `translateY(${window.scrollY * 0.3}px)`;
+}, { passive: true });
+
+/* scroll hint hide */
+window.addEventListener('scroll', () => {
+  const sh = document.getElementById('scrollHint');
+  sh.style.opacity = window.scrollY > 80 ? '0' : '0.85';
+  sh.style.pointerEvents = window.scrollY > 80 ? 'none' : 'auto';
+}, { passive: true });
+
+/* countdown to May 12 2026 3:30 PM */
+function updateCountdown() {
+  const target = new Date('2026-05-12T16:00:00');
+  const now    = new Date();
+  const diff   = target - now;
+
+  if (diff <= 0) {
+    ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => document.getElementById(id).textContent = '00');
+    return;
+  }
+
+  const days  = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins  = Math.floor((diff % 3600000)  / 60000);
+  const secs  = Math.floor((diff % 60000)    / 1000);
+
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('cd-days').textContent  = pad(days);
+  document.getElementById('cd-hours').textContent = pad(hours);
+  document.getElementById('cd-mins').textContent  = pad(mins);
+  document.getElementById('cd-secs').textContent  = pad(secs);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
